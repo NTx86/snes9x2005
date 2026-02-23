@@ -10,7 +10,7 @@
 #include "apu.h"
 #include "cheats.h"
 
-#include <retro_inline.h>
+//#include <retro_inline.h>
 
 #define M7 19
 
@@ -498,7 +498,7 @@ void S9xEndScreenRefresh(void)
       CPU.SRAMModified = false;
 }
 
-static INLINE void SelectTileRenderer(bool normal)
+static void SelectTileRenderer(bool normal)
 {
    if (normal)
    {

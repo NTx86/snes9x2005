@@ -3,8 +3,8 @@
 #ifndef _SAR_H_
 #define _SAR_H_
 
-#include <stdint.h>
-#include <retro_inline.h>
+#include "stdint.h"
+//#include <retro_inline.h>
 
 #include "port.h"
 
@@ -15,7 +15,7 @@
 #define SAR64(b, n) ((b) >> (n))
 #else
 
-static INLINE int8_t SAR8(const int8_t b, const int32_t n)
+static int8_t SAR8(const int8_t b, const int32_t n)
 {
 #ifndef RIGHTSHIFT_INT8_IS_SAR
    if (b < 0)
@@ -24,7 +24,7 @@ static INLINE int8_t SAR8(const int8_t b, const int32_t n)
    return b >> n;
 }
 
-static INLINE int16_t SAR16(const int16_t b, const int32_t n)
+static int16_t SAR16(const int16_t b, const int32_t n)
 {
 #ifndef RIGHTSHIFT_INT16_IS_SAR
    if (b < 0)
@@ -33,7 +33,7 @@ static INLINE int16_t SAR16(const int16_t b, const int32_t n)
    return b >> n;
 }
 
-static INLINE int32_t SAR32(const int32_t b, const int32_t n)
+static int32_t SAR32(const int32_t b, const int32_t n)
 {
 #ifndef RIGHTSHIFT_INT32_IS_SAR
    if (b < 0)
@@ -42,7 +42,7 @@ static INLINE int32_t SAR32(const int32_t b, const int32_t n)
    return b >> n;
 }
 
-static INLINE int64_t SAR64(const int64_t b, const int32_t n)
+static int64_t SAR64(const int64_t b, const int32_t n)
 {
 #ifndef RIGHTSHIFT_INT64_IS_SAR
    if (b < 0)

@@ -4,6 +4,7 @@
 #define _memmap_h_
 
 #include "snes9x.h"
+#define LOAD_FROM_MEMORY
 
 #ifdef FAST_LSB_WORD_ACCESS
 #define READ_WORD(s)      (*(uint16_t *) (s))
@@ -34,7 +35,8 @@
 #define SMALLFIRST 3
 
 #ifdef LOAD_FROM_MEMORY
-bool LoadROM(const struct retro_game_info* game);
+//bool LoadROM(const struct retro_game_info* game);
+bool LoadROM(const char* filesrc, int32_t srcsize);
 #else
 bool LoadROM(const char*);
 #endif

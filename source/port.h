@@ -6,12 +6,13 @@
 #include <limits.h>
 #include <string.h>
 #include <sys/types.h>
-#include <retro_inline.h>
+#include "stdint.h"
+//#include <retro_inline.h>
 
 #ifdef PSP
 #define PIXEL_FORMAT BGR555
 #else
-#define PIXEL_FORMAT RGB565
+#define PIXEL_FORMAT RGB555
 #endif
 /* The above is used to disable the 16-bit graphics mode checks sprinkled
  * throughout the code, if the pixel format is always 16-bit. */
@@ -59,14 +60,14 @@
 #define FAST_ALIGNED_LSB_WORD_ACCESS
 #endif
 
-#include <libretro.h>
+//#include <libretro.h>
 
 #define ABS(X)   ((X) <  0  ? -(X) : (X))
 #define MIN(A,B) ((A) < (B) ?  (A) : (B))
 #define MAX(A,B) ((A) > (B) ?  (A) : (B))
 
 /* Integer square root by Halleck's method, with Legalize's speedup */
-static INLINE int32_t _isqrt(int32_t val)
+static int32_t _isqrt(int32_t val)
 {
    int32_t squaredbit, remainder, root;
 

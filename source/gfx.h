@@ -7,7 +7,7 @@
 #include "ppu.h"
 #include "snes9x.h"
 
-#include <retro_inline.h>
+//#include <retro_inline.h>
 
 void S9xStartScreenRefresh(void);
 void S9xDrawScanLine(uint8_t Line);
@@ -47,7 +47,7 @@ typedef struct
    uint32_t    PixSize;
    uint8_t*    S;
    uint8_t*    DB;
-   ptrdiff_t   DepthDelta;
+   int		   DepthDelta;
    uint8_t     Z1;         /* Depth for comparison */
    uint8_t     Z2;         /* Depth to save */
    uint32_t    FixedColour;
@@ -149,7 +149,7 @@ extern uint8_t mul_brightness [16][32];
 #define SUB_SCREEN_DEPTH 0
 #define MAIN_SCREEN_DEPTH 32
 
-static INLINE uint16_t COLOR_ADD(uint16_t C1, uint16_t C2)
+static uint16_t COLOR_ADD(uint16_t C1, uint16_t C2)
 {
 #if defined(USE_OLD_COLOUR_OPS)
    /* Pre-1.60 colour operations */
@@ -191,7 +191,7 @@ static INLINE uint16_t COLOR_ADD(uint16_t C1, uint16_t C2)
                   ((C1) & RGB_LOW_BITS_MASK) - \
                   ((C2) & RGB_LOW_BITS_MASK))
 #else
-static INLINE uint16_t COLOR_SUB(uint16_t C1, uint16_t C2)
+static uint16_t COLOR_SUB(uint16_t C1, uint16_t C2)
 {
 	int rb1         = (C1 & (THIRD_COLOR_MASK | FIRST_COLOR_MASK)) | ((0x20 << 0) | (0x20 << RED_SHIFT_BITS));
 	int rb2         = C2 & (THIRD_COLOR_MASK | FIRST_COLOR_MASK);

@@ -4,9 +4,9 @@
 #define _SNES9X_H_
 
 #include <stdlib.h>
-#include <stdint.h>
+#include "stdint.h"
 
-#include <libretro.h>
+//#include <libretro.h>
 
 #include "port.h"
 #include "65c816.h"

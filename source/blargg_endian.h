@@ -17,9 +17,9 @@
 #define BLARGG_NONPORTABLE 1
 #endif
 
-#include <boolean.h>
+//#include <boolean.h>
 
-#include <stdint.h>
+#include "stdint.h"
 
 /* BLARGG_CPU_CISC: Defined if CPU has very few general-purpose registers (< 16) */
 #if defined (_M_IX86) || defined (_M_IA64) || defined (__i486__) || \
@@ -69,12 +69,12 @@
 #define SET_LE32( addr, data )  (void) (*(uint32_t*) (addr) = (data))
 #endif
 #else
-static inline uint32_t get_le16( void const* p )
+static uint32_t get_le16( void const* p )
 {
    return (uint32_t) ((uint8_t const*) p) [1] << 8 | (uint32_t) ((uint8_t const*) p) [0];
 }
 
-static inline uint32_t get_le32( void const* p )
+static uint32_t get_le32( void const* p )
 {
    return (uint32_t) ((uint8_t const*) p) [3] << 24 |
       (uint32_t) ((uint8_t const*) p) [2] << 16 |
@@ -82,13 +82,13 @@ static inline uint32_t get_le32( void const* p )
       (uint32_t) ((uint8_t const*) p) [0];
 }
 
-static inline void set_le16( void* p, uint32_t n )
+static void set_le16( void* p, uint32_t n )
 {
    ((uint8_t*) p) [1] = (uint8_t) (n >> 8);
    ((uint8_t*) p) [0] = (uint8_t) n;
 }
 
-static inline void set_le32( void* p, uint32_t n )
+static void set_le32( void* p, uint32_t n )
 {
    ((uint8_t*) p) [0] = (uint8_t) n;
    ((uint8_t*) p) [1] = (uint8_t) (n >> 8);

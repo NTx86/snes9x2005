@@ -1,6 +1,6 @@
 #include "../copyright"
 
-#include <retro_inline.h>
+//#include <retro_inline.h>
 
 /* S-DD1 decompressor
  *
@@ -86,7 +86,7 @@ static uint8_t run_table[128] =
    113, 49,  81,  17,  97,  33,  65,  1
 };
 
-static INLINE uint8_t GetCodeword(int32_t bits)
+static uint8_t GetCodeword(int32_t bits)
 {
    uint8_t tmp;
 
@@ -111,7 +111,7 @@ static INLINE uint8_t GetCodeword(int32_t bits)
    return run_table[tmp];
 }
 
-static INLINE uint8_t GolombGetBit(int32_t code_size)
+static uint8_t GolombGetBit(int32_t code_size)
 {
    if (!bit_ctr[code_size])
       bit_ctr[code_size] = GetCodeword(code_size);
@@ -124,7 +124,7 @@ static INLINE uint8_t GolombGetBit(int32_t code_size)
    return (bit_ctr[code_size] == 0) ? 1 : 0;
 }
 
-static INLINE uint8_t ProbGetBit(uint8_t context)
+static uint8_t ProbGetBit(uint8_t context)
 {
    uint8_t state = context_states[context];
    uint8_t bit = GolombGetBit(evolution_table[state].code_size);
@@ -150,7 +150,7 @@ static INLINE uint8_t ProbGetBit(uint8_t context)
    return context_MPS[context]; /* we know bit is 0, so don't bother xoring */
 }
 
-static INLINE uint8_t GetBit(uint8_t cur_bitplane)
+static uint8_t GetBit(uint8_t cur_bitplane)
 {
    uint8_t bit = ProbGetBit(((cur_bitplane & 1) << 4) | ((prev_bits[cur_bitplane] & high_context_bits) >> 5) | (prev_bits[cur_bitplane] & low_context_bits));
    prev_bits[cur_bitplane] <<= 1;

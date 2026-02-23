@@ -6,7 +6,7 @@
 #include <strings.h>
 #endif
 #include <ctype.h>
-
+#define LOAD_FROM_MEMORY
 #ifndef LOAD_FROM_MEMORY
 #include <streams/file_stream.h>
 #endif
@@ -618,7 +618,9 @@ static uint32_t FileLoader(uint8_t* buffer, const char* filename, int32_t maxsiz
 
 bool LoadROM(
 #ifdef LOAD_FROM_MEMORY
-      const struct retro_game_info* game
+      //const struct retro_game_info* game
+		const char* filesrc,
+		int32_t srcsize
 #else
       const char* filename
 #endif
@@ -644,11 +646,11 @@ bool LoadROM(
 again:
 #ifdef LOAD_FROM_MEMORY
    Memory.HeaderCount = 0;
-   TotalFileSize = game->size;
-   src = game->data;
+   TotalFileSize = srcsize;
+   src = filesrc;
    Memory.HeaderCount = 0;
 
-   if ((((game->size & 0x1FFF) == 0x200) && !Settings.ForceNoHeader) || Settings.ForceHeader)
+   if ((((srcsize & 0x1FFF) == 0x200) && !Settings.ForceNoHeader) || Settings.ForceHeader)
    {
       TotalFileSize -= 0x200;
       src += 0x200;
@@ -659,6 +661,9 @@ again:
    if (TotalFileSize > MAX_ROM_SIZE)
       return false;
 
+   //memcpy(Memory.ROM, src, TotalFileSize);
+   //src = filesrc;
+   //TotalFileSize = srcsize;
    memcpy(Memory.ROM, src, TotalFileSize);
 
 #else
